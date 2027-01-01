@@ -46,7 +46,10 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             args+=(--dry-run)
           fi
-          python3 scripts/update_casks.py "${args[@]}"
+          # macOS runners ship bash 3.2, where "${args[@]}" on an empty array
+          # is an unbound-variable error under `set -u`; this form expands to
+          # nothing instead, which is what a scheduled run (no inputs) needs.
+          python3 scripts/update_casks.py ${args[@]+"${args[@]}"}
 
       - name: Detect changed casks
         id: changed
