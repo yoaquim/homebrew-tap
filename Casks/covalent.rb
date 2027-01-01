@@ -1,6 +1,6 @@
 cask "covalent" do
-  version "1.8.2"
-  sha256 "6bc10d879657aec24ae2a0c3c637e5b7af9b7694ae5f38ecc8a31b2cf0904139"
+  version "1.8.6"
+  sha256 "46c1108edf7bedcee2cf77a0c851bb70e50bee0d501b72433512729345831f46"
 
   url "https://github.com/yoaquim/covalent/releases/download/v#{version}/Covalent_#{version}_aarch64.dmg"
   name "Covalent"
