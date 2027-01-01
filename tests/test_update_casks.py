@@ -342,6 +342,23 @@ class CaskStanzaTest(unittest.TestCase):
                     self.LEGACY_FLIGHT.search(cask.read_text(encoding="utf-8"))
                 )
 
+    # `brew style` (Homebrew/OSDependsOn) rejects a cask that installs a macOS
+    # `app` without declaring `depends_on :macos`, which fails the update run.
+    APP_STANZA = re.compile(r"^\s*app\s+\"", re.MULTILINE)
+    DEPENDS_ON_MACOS = re.compile(
+        r"^\s*depends_on\s+(:macos\b|macos:)", re.MULTILINE
+    )
+
+    def test_app_casks_declare_depends_on_macos(self):
+        casks = sorted((REPO_ROOT / "Casks").glob("*.rb"))
+        self.assertTrue(casks)
+        for cask in casks:
+            text = cask.read_text(encoding="utf-8")
+            if not self.APP_STANZA.search(text):
+                continue
+            with self.subTest(cask=cask.name):
+                self.assertRegex(text, self.DEPENDS_ON_MACOS)
+
 
 if __name__ == "__main__":
     unittest.main()
