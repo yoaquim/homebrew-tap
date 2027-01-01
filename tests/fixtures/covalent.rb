@@ -9,8 +9,7 @@ cask "covalent" do
 
   app "Covalent.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-         args: ["-cr", "#{appdir}/Covalent.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/Covalent.app"]
   end
 end

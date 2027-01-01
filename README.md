@@ -82,7 +82,7 @@ gh workflow run update-casks.yml -f cask=covalent
 
 ## Notes
 
-- `Casks/covalent.rb` keeps its `xattr -cr` postflight until the app is
+- `Casks/covalent.rb` keeps its `xattr -cr` `postflight_steps` until the app is
   notarized; the updater never touches it.
 - Tests live in `tests/` and use fixtures only — no network:
   `python3 -m unittest discover -s tests -v`.
