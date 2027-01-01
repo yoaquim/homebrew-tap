@@ -7,6 +7,8 @@ cask "covalent" do
   desc "Native Markdown viewer with math, diagrams, and syntax highlighting"
   homepage "https://github.com/yoaquim/covalent"
 
+  depends_on :macos
+
   app "Covalent.app"
 
   postflight_steps do
