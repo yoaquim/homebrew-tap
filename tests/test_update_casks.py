@@ -1,5 +1,6 @@
 """Unit tests for scripts/update_casks.py. No network access needed."""
 
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -322,6 +323,23 @@ class ProcessEntryUpToDateTest(unittest.TestCase):
             with self.assertRaisesRegex(UpdateError, "no release asset"):
                 update_casks.process_entry(
                     self.ENTRY, self.casks_dir, dry_run=False, token=""
+                )
+
+
+class CaskStanzaTest(unittest.TestCase):
+    # Homebrew deprecated Ruby flight blocks (`postflight do`) in favour of the
+    # declarative `*flight_steps` stanzas and warns on every `brew update`.
+    LEGACY_FLIGHT = re.compile(
+        r"^\s*(uninstall_)?(pre|post)flight\s+do\b", re.MULTILINE
+    )
+
+    def test_casks_use_flight_steps_not_legacy_blocks(self):
+        casks = sorted((REPO_ROOT / "Casks").glob("*.rb"))
+        self.assertTrue(casks)
+        for cask in casks:
+            with self.subTest(cask=cask.name):
+                self.assertIsNone(
+                    self.LEGACY_FLIGHT.search(cask.read_text(encoding="utf-8"))
                 )
 
 
