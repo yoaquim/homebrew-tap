@@ -69,6 +69,8 @@ jobs:
           tap_dir="$(brew --repository)/Library/Taps/yoaquim/homebrew-tap"
           mkdir -p "$(dirname "$tap_dir")"
           cp -R "$GITHUB_WORKSPACE" "$tap_dir"
+          # Homebrew refuses to load casks from a tap nobody has trusted.
+          brew trust yoaquim/tap
           for file in ${{ steps.changed.outputs.files }}; do
             token=$(basename "$file" .rb)
             brew audit --cask "yoaquim/tap/${token}"
